@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Học Tiếng Anh Qua Bài Giảng - Giá Trị Của Lòng Từ Bi</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Nunito:wght@400;600;700&display=swap');
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #f7f3e9;
+            color: #3e3a35;
+            line-height: 1.8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-top: 6px solid #8e9e7b;
+        }
+
+        h1 {
+            font-family: 'Lora', serif;
+            color: #4a5c3e;
+            text-align: center;
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+
+        .source {
+            text-align: center;
+            font-style: italic;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            font-size: 0.95em;
+        }
+
+        .section-title {
+            font-family: 'Lora', serif;
+            font-size: 1.3em;
+            color: #c0392b;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 8px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .text-content {
+            font-size: 1.1em;
+            text-align: justify;
+            background-color: #fafafa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #bdc3c7;
+        }
+
+        /* Nút Toggle */
+        .btn-toggle {
+            display: block;
+            width: 100%;
+            background-color: #8e9e7b;
+            color: white;
+            border: none;
+            padding: 15px;
+            margin: 20px 0 10px 0;
+            font-size: 1.1em;
+            font-weight: bold;
+            font-family: 'Nunito', sans-serif;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            text-align: left;
+            position: relative;
+        }
+
+        .btn-toggle:hover {
+            background-color: #6d7b5d;
+        }
+
+        .btn-toggle::after {
+            content: '▼';
+            position: absolute;
+            right: 20px;
+            font-size: 0.8em;
+            transition: transform 0.3s;
+        }
+
+        .btn-toggle.active {
+            background-color: #c0392b;
+        }
+
+        .btn-toggle.active::after {
+            transform: rotate(180deg);
+        }
+
+        /* Nút Phát Âm (Loa) */
+        .btn-speak {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2em;
+            margin-right: 8px;
+            padding: 0;
+            transition: transform 0.2s ease;
+            vertical-align: middle;
+        }
+
+        .btn-speak:hover {
+            transform: scale(1.2);
+        }
+
+        .btn-speak:active {
+            transform: scale(0.9);
+        }
+
+        /* Phần nội dung ẩn */
+        .hidden-content {
+            display: none;
+            padding: 20px;
+            background-color: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            animation: fadeIn 0.4s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .vocab-list, .grammar-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .vocab-list li, .grammar-list li {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #ecf0f1;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .vocab-list li:last-child, .grammar-list li:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .vocab-content {
+            flex-grow: 1;
+        }
+
+        .vocab-word {
+            font-weight: bold;
+            color: #2980b9;
+            font-size: 1.1em;
+        }
+
+        .vocab-ipa {
+            color: #d35400; 
+            font-family: 'Arial', sans-serif; 
+            margin: 0 6px;
+            font-size: 1.05em;
+        }
+
+        .vocab-type {
+            font-style: italic;
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+
+        .grammar-structure {
+            font-weight: bold;
+            color: #8e44ad;
+            font-size: 1.1em;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .example-box {
+            background-color: #f1f8e9;
+            padding: 12px 15px;
+            border-left: 3px solid #8bc34a;
+            margin-top: 8px;
+            border-radius: 0 4px 4px 0;
+            font-size: 0.95em;
+        }
+        
+        .example-en {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .example-vi {
+            color: #555;
+            font-style: italic;
+            display: block;
+            margin-top: 6px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Giá Trị Của Lòng Từ Bi</h1>
+    <div class="source">(Trích bài giảng của TT. TS. Thích Chân Quang – Từ phút 20:27 – 22:40)</div>
+
+    <div class="section-title">Nội dung Tiếng Việt</div>
+    <div class="text-content">
+        “Có yêu thương là có hạnh phúc, mình đến một ngôi chùa, chùa to Phật lớn quá chừng cảnh gì cũng đẹp, nhưng mà vô gặp Thầy trụ trì chào, ổng liếc qua cái rồi ổng đi chỗ khác, mình sao, muốn tới đó nữa không ? Không, không muốn tới nữa, mình bắt gặp mình không nhận được tình yêu thương mặc dù mình chào ổng rất ân cần, mình cũng tôn trọng ông Thầy đó phải không, thấy ổng cũng trụ trì mình lại xá chào, dạ thưa Thầy con mới tới, ổng đưa con mắt lạnh lùng, ổng nhìn mình, mình như người cõi nào rồi ổng đi, mình không tới nữa, đúng không ạ, dù chùa rất to, dù đồ ăn rất ngon, không muốn tới nữa vì thiếu cái tình yêu thương.<br><br>
+        
+        Còn ví dụ đến cái chùa nghèo như chùa Phật Quang, ăn dở, không có cái gì hết nhưng mà nhìn được ánh mắt đầm ấm yêu thương của Quý Thầy, Quý Cô, tự nhiên mình thích tới hoài, rồi vậy, mà không chỉ Quý Thầy, Quý Cô, mà các huynh đệ Phật tử với nhau, nhất là những người trong đạo tràng, trong ban điều hành, thì đối với Thầy đây là một mệnh lệnh, Thầy bắt buộc những người đó phải yêu thương huynh đệ của mình, nhất là những huynh đệ mới tới lạ mặt. Nhìn cái người đó lạ mặt, càng nhìn người đó lạ mặt càng phải yêu thương, ví dụ huynh đệ với nhau trong đạo tràng nhìn mặt quen thì thân tình rồi tự nhiên mình mến rồi phải không ạ, nó có cái tình thương mến huynh đệ lâu năm, nhưng với những người mình nhìn mặt thấy lạ, thì mình càng phải yêu thương, đó mới là cái đạo đức từ bi của nhà Phật, mà đó mới là sự bố thí vô hình mà rất là cao quý, nên cái tình yêu thương – một điều thiêng liêng là một cái nguồn đạo lý cao cả mà ta phải huân tập, ta phải thành tựu, để có mà dâng tặng cho cuộc đời.”
+    </div>
+
+    <button class="btn-toggle" onclick="toggleSection('english-translation')">📖 Hiển thị Bản dịch Tiếng Anh (English Translation)</button>
+    <div id="english-translation" class="hidden-content">
+        <div class="text-content" style="border-left-color: #3498db; font-family: 'Lora', serif; font-size: 1.15em;">
+            "Where there is love, there is happiness. Imagine going to a temple; it's vast with magnificent Buddha statues, and the scenery is incredibly beautiful. But when you go in and greet the abbot, he just glances at you and walks away. How would you feel? Would you want to go there again? No, you wouldn't. You realize you haven't received any love, even though you greeted him very warmly and respectfully. You see he is the abbot, so you bow and say, 'Venerable, I have just arrived,' but he gives you a cold look, treating you like someone from another world, and then leaves. You wouldn't return, right? Even if the temple is grand and the food is delicious, you wouldn't want to come back because of the lack of love.<br><br>
+
+            On the other hand, suppose you visit a poor temple like Phat Quang Temple. It lacks material things, and the food might not be great, but when you see the warm, loving eyes of the Monks and Nuns, you naturally want to keep coming back. And it's not just the Monks and Nuns; it's also how the Buddhist practitioners treat each other, especially those in the ashram and the management board. To me, this is a mandate: I compel them to love their fellow practitioners, especially the newcomers. When you see a strange face, the stranger they are, the more you must love them. For instance, among long-time practitioners in the ashram, familiar faces naturally breed affection, right? There is a long-standing brotherly love. But toward those whose faces are unfamiliar, we must show even more love. That is the true ethics of compassion in Buddhism, and that is an invisible, yet highly noble, form of giving. Therefore, love—a sacred thing—is a supreme moral source that we must cultivate and achieve, so we have it to offer to the world."
+        </div>
+    </div>
+
+    <button class="btn-toggle" onclick="toggleSection('vocabulary')">📝 Hiển thị Từ vựng (Vocabulary & Pronunciation)</button>
+    <div id="vocabulary" class="hidden-content">
+        <ul class="vocab-list">
+            <li>
+                <button class="btn-speak" onclick="speakText('Magnificent')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Magnificent</span> <span class="vocab-ipa">/mæɡˈnɪfɪsnt/</span> <span class="vocab-type">(adj)</span>: Tráng lệ, nguy nga.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakText('Abbot')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Abbot</span> <span class="vocab-ipa">/ˈæbət/</span> <span class="vocab-type">(n)</span>: Thầy trụ trì.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakText('Respectfully')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Respectfully</span> <span class="vocab-ipa">/rɪˈspektfəli/</span> <span class="vocab-type">(adv)</span>: Một cách kính trọng, ân cần.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakText('Compassion')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Compassion</span> <span class="vocab-ipa">/kəmˈpæʃn/</span> <span class="vocab-type">(n)</span>: Lòng từ bi, trắc ẩn.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakText('Ashram')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Ashram</span> <span class="vocab-ipa">/ˈæʃrəm/</span> <span class="vocab-type">(n)</span>: Đạo tràng (Nơi tu tập).
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakText('Affection')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Affection</span> <span class="vocab-ipa">/əˈfekʃn/</span> <span class="vocab-type">(n)</span>: Tình thương mến.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakText('Cultivate')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Cultivate</span> <span class="vocab-ipa">/ˈkʌltɪveɪt/</span> <span class="vocab-type">(v)</span>: Huân tập, trau dồi, gieo trồng.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakText('Sacred')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Sacred</span> <span class="vocab-ipa">/ˈseɪkrɪd/</span> <span class="vocab-type">(adj)</span>: Thiêng liêng.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakText('Mandate')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Mandate</span> <span class="vocab-ipa">/ˈmændeɪt/</span> <span class="vocab-type">(n)</span>: Mệnh lệnh.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakText('Noble')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Noble</span> <span class="vocab-ipa">/ˈnoʊbl/</span> <span class="vocab-type">(adj)</span>: Cao quý.
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <button class="btn-toggle" onclick="toggleSection('grammar')">🌿 Hiển thị Cấu trúc & Ví dụ (Theme: Nature)</button>
+    <div id="grammar" class="hidden-content">
+        <ul class="grammar-list">
+            <li>
+                <span class="grammar-structure">1. Where there is [A], there is [B]</span>
+                <em>Dùng để diễn tả một triết lý hoặc sự thật hiển nhiên (Nơi nào có A, nơi đó có B).</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakText('Where there is water, there is life in the forest.')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">Where there is water, there is life in the forest.</span><br>
+                    <span class="example-vi">Dịch: Nơi nào có nước, nơi đó có sự sống trong khu rừng.</span>
+                </div>
+            </li>
+            <li>
+                <span class="grammar-structure">2. Even though + [Clause 1], [Clause 2]</span>
+                <em>Diễn tả sự nhượng bộ (Mặc dù... nhưng...).</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakText('Even though it was raining heavily, we continued our hike through the dense jungle.')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">Even though it was raining heavily, we continued our hike through the dense jungle.</span><br>
+                    <span class="example-vi">Dịch: Mặc dù trời mưa rất to, chúng tôi vẫn tiếp tục chuyến đi bộ xuyên qua khu rừng rậm.</span>
+                </div>
+            </li>
+            <li>
+                <span class="grammar-structure">3. The + comparative [A], the + comparative [B]</span>
+                <em>Cấu trúc so sánh kép (Càng... càng...). Rất hữu ích khi mô tả sự thay đổi tỉ lệ thuận.</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakText('The deeper you go into the woods, the more peaceful it becomes.')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">The deeper you go into the woods, the more peaceful it becomes.</span><br>
+                    <span class="example-vi">Dịch: Bạn càng đi sâu vào trong rừng, không gian càng trở nên yên bình hơn.</span>
+                </div>
+            </li>
+            <li>
+                <span class="grammar-structure">4. Treat + someone/something + adverb</span>
+                <em>Đối xử với ai/cái gì đó một cách như thế nào.</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakText('We must respectfully treat the ancient trees as they are sacred to the local people.')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">We must respectfully treat the ancient trees as they are sacred to the local people.</span><br>
+                    <span class="example-vi">Dịch: Chúng ta phải đối xử tôn kính với những cây cổ thụ vì chúng rất thiêng liêng đối với người dân địa phương.</span>
+                </div>
+            </li>
+            <li>
+                <span class="grammar-structure">5. Cultivate + something (skill, attitude, land)</span>
+                <em>Huân tập, trau dồi (về tinh thần) hoặc cày cấy, trồng trọt (về tự nhiên).</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakText('Farmers cultivate the land with great care to grow organic vegetables.')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">Farmers cultivate the land with great care to grow organic vegetables.</span><br>
+                    <span class="example-vi">Dịch: Những người nông dân cày cấy đất đai với sự chăm sóc tận tình để trồng rau hữu cơ.</span>
+                </div>
+            </li>
+        </ul>
+    </div>
+
+</div>
+
+<script>
+    // Hàm ẩn/hiện nội dung
+    function toggleSection(sectionId) {
+        var content = document.getElementById(sectionId);
+        var btn = event.currentTarget;
+
+        if (content.style.display === "block") {
+            content.style.display = "none";
+            btn.classList.remove("active");
+        } else {
+            content.style.display = "block";
+            btn.classList.add("active");
+        }
+    }
+
+    // Hàm phát âm tiếng Anh sử dụng Web Speech API
+    function speakText(text) {
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            
+            var msg = new SpeechSynthesisUtterance();
+            msg.text = text;
+            msg.lang = 'en-US'; 
+            msg.rate = 0.9; 
+            msg.pitch = 1; 
+            
+            window.speechSynthesis.speak(msg);
+        } else {
+            alert("Rất tiếc, trình duyệt của bạn không hỗ trợ tính năng phát âm (Web Speech API). Hãy thử dùng Google Chrome hoặc Safari nhé!");
+        }
+    }
+</script>
+
+</body>
+</html>
